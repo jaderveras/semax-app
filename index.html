@@ -17,6 +17,19 @@ html,body{height:100%;font-family:'Inter',system-ui,sans-serif;background:#C8D4E
 
 /* ── APP SHELL ── */
 #app{width:100%;max-width:430px;height:100dvh;margin:0 auto;background:#fff;position:relative;overflow:hidden;box-shadow:0 0 80px rgba(0,0,0,0.35);}
+/* ── DESKTOP LAYOUT ── */
+@media(min-width:900px){
+  html,body{overflow:auto;}
+  #app{max-width:100%;height:auto;min-height:100dvh;box-shadow:none;display:grid;grid-template-columns:260px 1fr;grid-template-rows:auto 1fr;background:#F0F3F8;}
+  #bnav{position:fixed;left:0;top:0;bottom:0;width:260px;height:100dvh;flex-direction:column;justify-content:flex-start;padding:24px 12px;gap:4px;background:#1A2F6B;border-right:none;border-top:none;}
+  #bnav .ni{flex-direction:row;gap:12px;justify-content:flex-start;padding:12px 16px;border-radius:12px;color:rgba(255,255,255,0.7);font-size:14px;width:100%;}
+  #bnav .ni.active,#bnav .ni:hover{background:rgba(255,255,255,0.12);color:#fff;}
+  #bnav .ni svg{width:20px;height:20px;}
+  #bnav .ni span{font-size:14px;font-weight:600;}
+  .screen{position:relative;top:auto;left:auto;right:auto;bottom:auto;grid-column:2;max-height:100dvh;overflow-y:auto;}
+  .screen.active{display:flex;}
+  #s-login{grid-column:1/-1;}
+}
 .screen{display:none;flex-direction:column;position:absolute;top:0;left:0;right:0;bottom:70px;}
 #s-login{
   display:flex;flex-direction:column;
@@ -1070,7 +1083,7 @@ console.log('[SEMAX] Firebase carregado ✓');
 <!-- INV DETALHE -->
 <div id="s-invd" class="screen">
   <div class="shdr"><button class="shdr-back" onclick="goBack('s-inv')">←</button><div class="shdr-title" id="d-title">—</div></div>
-  <div class="scr" style="background:#F2F3F6;"><div style="padding:13px 13px 26px;"><div class="scard"><div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:13px;"><div id="d-ico" style="width:120px;height:120px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:52px;background:#E5F6E8;overflow:hidden;">🧱</div><div style="text-align:center;"><div style="font-size:16px;font-weight:700;color:#1A2F6B;" id="d-name">—</div><div class="muted" style="margin-top:2px;" id="d-cat">—</div><div style="margin-top:5px;" id="d-badge"></div></div></div><div class="tri-grid"><div class="tri-box g"><div class="tri-val" id="d-at">—</div><span class="tri-lbl">Atual</span></div><div class="tri-box y"><div class="tri-val" id="d-rs">—</div><span class="tri-lbl">Reservado</span></div><div class="tri-box b"><div class="tri-val" id="d-dp">—</div><span class="tri-lbl">Disponível</span></div></div></div><div class="scard"><div style="font-size:11px;font-weight:700;color:#A8B4C8;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:9px;">Últimas Movimentações</div><div id="d-hist"></div></div><button class="btn g" onclick="goTo('s-entrada')">📦 Registrar Entrada</button><div class="sp-sm"></div><button class="btn d" onclick="goTo('s-saida')">🚚 Registrar Saída</button></div></div>
+  <div class="scr" style="background:#F2F3F6;"><div style="padding:13px 13px 26px;"><div class="scard"><div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:13px;"><div id="d-ico" style="width:120px;height:120px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:52px;background:#E5F6E8;overflow:hidden;">🧱</div><div style="text-align:center;"><div style="font-size:16px;font-weight:700;color:#1A2F6B;" id="d-name">—</div><div class="muted" style="margin-top:2px;" id="d-cat">—</div><div style="margin-top:5px;" id="d-badge"></div></div></div><div class="tri-grid"><div class="tri-box g"><div class="tri-val" id="d-at">—</div><span class="tri-lbl">Atual</span></div><div class="tri-box y"><div class="tri-val" id="d-rs">—</div><span class="tri-lbl">Reservado</span></div><div class="tri-box b"><div class="tri-val" id="d-dp">—</div><span class="tri-lbl">Disponível</span></div></div></div><div class="scard"><div style="font-size:11px;font-weight:700;color:#A8B4C8;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:9px;">Últimas Movimentações</div><div id="d-hist"></div></div><button class="btn g" onclick="goTo('s-entrada')">📦 Registrar Entrada</button><div class="sp-sm"></div><button class="btn d" onclick="goTo('s-saida')">🚚 Registrar Saída</button><div class="sp-sm"></div><button class="btn gh" id="btn-retorno-item" onclick="abrirRetornoDoDetalhe()" style="border-color:#7C3AED;color:#7C3AED;">↩️ Retorno de Material</button></div></div>
 </div>
 
 <!-- INVENTÁRIO — SETUP (Engenheiro configura) -->
@@ -1095,6 +1108,10 @@ console.log('[SEMAX] Firebase carregado ✓');
           <option value="Limpeza">🧹 Limpeza</option>
           <option value="EPIs">🦺 EPIs</option>
         </select>
+      </div>
+      <div class="fgroup" style="margin-top:10px;">
+        <label class="flbl">Responsável pelo inventário <span style="color:#C03030">*</span></label>
+        <input class="finp" type="text" id="inv-responsavel" placeholder="Nome do colaborador que fará a contagem">
       </div>
       <div class="fgroup" style="margin-top:10px;">
         <label class="flbl">Observações (opcional)</label>
@@ -1134,6 +1151,7 @@ console.log('[SEMAX] Firebase carregado ✓');
         </select>
       </div>
     </div>
+    <div id="inv-analise-grafico" style="padding:0 13px;display:none;"></div>
     <div id="inv-analise-content" style="padding:10px 13px 26px;"></div>
   </div>
 </div>
@@ -1296,11 +1314,37 @@ console.log('[SEMAX] Firebase carregado ✓');
 </div>
 
 <!-- ENG SCREENS -->
-<div id="s-grafico" class="screen"><div class="shdr"><button class="shdr-back" onclick="goBack('s-perfil')">←</button><div class="shdr-title">Custo por Obra</div><span class="shdr-badge">ENG</span></div><div class="scr" style="background:#F2F3F6;"><div style="padding:13px 13px 26px;"><div class="chart-card"><div style="font-size:11px;font-weight:700;color:#A8B4C8;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:13px;">Materiais consumidos (R$)</div><div id="chart-bars"></div><div class="chart-total"><span style="font-size:13px;font-weight:600;color:#1A2F6B;">Total geral</span><span style="font-size:19px;font-weight:800;color:#1A2F6B;" id="chart-total">—</span></div></div><div class="scard"><div style="font-size:11px;font-weight:700;color:#A8B4C8;text-transform:uppercase;margin-bottom:9px;">Detalhe</div><div id="chart-det"></div></div></div></div></div>
+<div id="s-grafico" class="screen"><div class="shdr"><button class="shdr-back" onclick="goBack('s-perfil')">←</button><div class="shdr-title">Custo por Obra</div><span class="shdr-badge">ENG</span></div><div class="scr" style="background:#F2F3F6;"><div style="padding:13px 13px 26px;"><div class="chart-card"><div style="font-size:11px;font-weight:700;color:#A8B4C8;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:13px;">Materiais consumidos (R$)</div><div id="chart-bars"></div><div class="chart-total"><span style="font-size:13px;font-weight:600;color:#1A2F6B;">Total geral</span><span style="font-size:19px;font-weight:800;color:#1A2F6B;" id="chart-total">—</span></div></div><div class="scard"><div style="font-size:11px;font-weight:700;color:#A8B4C8;text-transform:uppercase;margin-bottom:9px;">Detalhe</div><div id="chart-det"></div></div><button class="btn p" style="margin-top:8px;" onclick="exportGraficoPDF()">📄 Exportar PDF</button></div></div></div>
 <div id="s-obras-eng" class="screen"><div class="shdr"><button class="shdr-back" onclick="goBack('s-perfil')">←</button><div class="shdr-title">Editar Obras</div><span class="shdr-badge">ENG</span></div><div class="scr" style="background:#F2F3F6;"><div style="padding:13px 13px 26px;"><div class="muted" style="margin-bottom:13px;">Toque em Editar para alterar dados</div><div id="obras-eng-list"></div></div></div></div>
-<div id="s-print" class="screen"><div class="shdr"><button class="shdr-back" onclick="goBack('s-perfil')">←</button><div class="shdr-title">Imprimir Lista</div><span class="shdr-badge">ENG</span></div><div class="scr" style="background:#F2F3F6;"><div style="padding:13px 13px 26px;"><div style="font-size:14px;font-weight:600;color:#1A2F6B;margin-bottom:12px;">Selecione os status a incluir:</div><div class="pfrow"><div class="pfbtn sg" id="pf-g" onclick="togPF('g')"><div class="pfdot" style="background:#2AA84A;"></div><span class="pflbl" style="color:#2AA84A;">🟢 Verde</span></div><div class="pfbtn sy" id="pf-y" onclick="togPF('y')"><div class="pfdot" style="background:#E8A020;"></div><span class="pflbl" style="color:#E8A020;">🟡 Amarelo</span></div><div class="pfbtn sr" id="pf-r" onclick="togPF('r')"><div class="pfdot" style="background:#C03030;"></div><span class="pflbl" style="color:#C03030;">🔴 Vermelho</span></div></div><div class="pprev" id="print-prev"></div><button class="btn p" onclick="doPrint()">📄 Gerar PDF</button></div></div></div>
-<div id="s-comp" class="screen"><div class="shdr"><button class="shdr-back" onclick="goBack('s-perfil')">←</button><div class="shdr-title">Pedidos de Compra</div><span class="shdr-badge">ENG</span></div><div class="scr" style="background:#F2F3F6;"><div style="padding:9px 13px 0;"><div class="chips"><div class="chip a">Todos</div><div class="chip">⏳ Pendentes</div><div class="chip">✅ Aprovados</div></div></div><div style="padding:4px 13px 26px;"><div id="comp-list"></div></div></div></div>
+<div id="s-print" class="screen"><div class="shdr"><button class="shdr-back" onclick="goBack('s-perfil')">←</button><div class="shdr-title">Imprimir Lista</div><span class="shdr-badge">ENG</span></div><div class="scr" style="background:#F2F3F6;"><div style="padding:13px 13px 26px;"><div style="font-size:14px;font-weight:600;color:#1A2F6B;margin-bottom:12px;">Selecione os status a incluir:</div><div class="pfrow"><div class="pfbtn sg" id="pf-g" onclick="togPF('g')"><div class="pfdot" style="background:#2AA84A;"></div><span class="pflbl" style="color:#2AA84A;">🟢 Verde</span></div><div class="pfbtn sy" id="pf-y" onclick="togPF('y')"><div class="pfdot" style="background:#E8A020;"></div><span class="pflbl" style="color:#E8A020;">🟡 Amarelo</span></div><div class="pfbtn sr" id="pf-r" onclick="togPF('r')"><div class="pfdot" style="background:#C03030;"></div><span class="pflbl" style="color:#C03030;">🔴 Vermelho</span></div></div><div class="pprev" id="print-prev"></div><div style="display:flex;gap:10px;margin-top:4px;"><button class="btn p" style="flex:1;" onclick="doPrintPDF()">📄 PDF</button><button class="btn p" style="flex:1;background:#16A34A;" onclick="doPrintXLSX()">📊 XLSX</button></div></div></div></div>
+<div id="s-comp" class="screen"><div class="shdr"><button class="shdr-back" onclick="goBack('s-perfil')">←</button><div class="shdr-title">Pedidos de Compra</div><span class="shdr-badge">ENG</span></div><div class="scr" style="background:#F2F3F6;"><div style="padding:9px 13px 0;display:flex;align-items:center;gap:8px;"><div class="chips" id="comp-chips" style="flex:1;padding:0;margin:0;"><div class="chip a" onclick="filtComp('all',this)">Todos</div><div class="chip" onclick="filtComp('pending',this)">⏳ Pendentes</div><div class="chip" onclick="filtComp('approved',this)">✅ Aprovados</div></div><button onclick="exportComprasPDF()" style="flex-shrink:0;background:#1A2F6B;border:none;border-radius:9px;padding:7px 13px;color:#fff;font-family:'Inter',sans-serif;font-size:12px;font-weight:700;cursor:pointer;">📄 PDF</button></div><div style="padding:4px 13px 26px;"><div id="comp-list"></div></div></div></div>
 <div id="s-qr" class="screen"><div class="shdr"><button class="shdr-back" onclick="goBack('s-invd')">←</button><div class="shdr-title">QR Code</div></div><div class="scr" style="background:#F2F3F6;"><div style="padding:16px 13px 26px;"><div class="qr-disp"><div style="margin:0 auto 13px;display:flex;align-items:center;justify-content:center;"><svg width="155" height="155" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg"><rect width="140" height="140" fill="#0F172A" rx="10"/><rect x="10" y="10" width="36" height="36" rx="4" fill="none" stroke="white" stroke-width="4"/><rect x="16" y="16" width="24" height="24" fill="white" rx="2"/><rect x="94" y="10" width="36" height="36" rx="4" fill="none" stroke="white" stroke-width="4"/><rect x="100" y="16" width="24" height="24" fill="white" rx="2"/><rect x="10" y="94" width="36" height="36" rx="4" fill="none" stroke="white" stroke-width="4"/><rect x="16" y="100" width="24" height="24" fill="white" rx="2"/><rect x="56" y="10" width="8" height="8" fill="white"/><rect x="68" y="10" width="8" height="8" fill="white"/><rect x="60" y="56" width="8" height="8" fill="white"/><rect x="72" y="56" width="8" height="8" fill="white"/><rect x="96" y="56" width="8" height="8" fill="white"/><rect x="60" y="68" width="8" height="8" fill="white"/><rect x="84" y="68" width="8" height="8" fill="white"/><rect x="60" y="80" width="8" height="8" fill="white"/><rect x="10" y="56" width="8" height="8" fill="white"/><rect x="22" y="56" width="8" height="8" fill="white"/><rect x="46" y="56" width="8" height="8" fill="white"/><rect x="10" y="68" width="8" height="8" fill="white"/><rect x="34" y="68" width="8" height="8" fill="white"/><rect x="10" y="80" width="8" height="8" fill="white"/></svg></div><div style="font-size:16px;font-weight:700;color:#1A2F6B;" id="qr-name">—</div><div style="font-size:11px;color:#A8B4C8;margin-top:3px;font-family:monospace;letter-spacing:0.8px;" id="qr-id">—</div></div><button class="btn p">🖨️ Imprimir QR Code</button><div class="sp-sm"></div><button class="btn gh">📤 Compartilhar</button></div></div></div>
+
+<!-- MODAL RETORNO DE MATERIAL -->
+<div class="modal-overlay" id="modal-retorno">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">↩️ Retorno de Material</div>
+    <div class="modal-sub" id="ret-nome">Material</div>
+    <div class="fgroup" style="margin-top:12px;">
+      <label class="flbl">Quantidade a retornar *</label>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button onclick="chQtyRet(-1)" style="width:38px;height:38px;border:1.5px solid #E0E7F0;border-radius:10px;background:#fff;font-size:20px;cursor:pointer;font-weight:700;">−</button>
+        <input class="finp" type="number" id="ret-qty" value="1" min="1" style="flex:1;text-align:center;font-size:18px;font-weight:700;">
+        <button onclick="chQtyRet(1)" style="width:38px;height:38px;border:1.5px solid #E0E7F0;border-radius:10px;background:#fff;font-size:20px;cursor:pointer;font-weight:700;">+</button>
+      </div>
+      <div class="flbl" id="ret-disp-info" style="margin-top:6px;color:#7A8BAA;font-size:12px;"></div>
+    </div>
+    <div class="fgroup">
+      <label class="flbl">Motivo do retorno</label>
+      <input class="finp" type="text" id="ret-obs" placeholder="Ex: Sobra de tinta, material não utilizado...">
+    </div>
+    <div class="sp"></div>
+    <button class="btn p" onclick="confirmarRetorno()">↩️ Confirmar Retorno</button>
+    <div class="sp-sm"></div>
+    <button class="btn gh" onclick="fecharModal('modal-retorno')">Cancelar</button>
+  </div>
+</div>
 
 <!-- BOTTOM NAV -->
 <div id="bnav">
@@ -2335,7 +2379,14 @@ function fecharUsuarioSheet() {
   document.getElementById('usuario-sheet').classList.remove('show');
 }
 
+function detectDevice(){
+  const isDesktop = window.innerWidth >= 900 && !/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+  document.body.setAttribute('data-device', isDesktop ? 'desktop' : 'mobile');
+  return isDesktop;
+}
 function doLogin(){
+  detectDevice();
+  window.addEventListener('resize',()=>{ detectDevice(); });
   document.getElementById('s-login').style.display='none';
   document.getElementById('bnav').style.display='flex';
   // Mostrar/ocultar elementos restritos ao engenheiro
@@ -2439,6 +2490,9 @@ function salvarEdicaoFerr() {
   else delete tools[idx].repairObs;
 
   fecharModal('modal-editar-ferr');
+  // Sincronizar com Firestore se disponível
+  if(typeof fbSalvarFerramenta !== 'undefined'){try{fbSalvarFerramenta(tools[idx]);}catch(e){}}
+  else if(window._fb){try{window._fb.setDoc(window._fb.doc(window._fb.db,'ferramentas',id),tools[idx],{merge:true});}catch(e){}}
   renderTools();
   showSOV('✅ Ferramenta atualizada', nome);
 }
@@ -2450,6 +2504,8 @@ function excluirFerramenta(id) {
   if (!t) return;
   if (!confirm('Excluir "' + t.name + '"? Esta ação não pode ser desfeita.')) return;
   tools = tools.filter(function(f){ return f.id !== id; });
+  // Remover do Firestore se disponível
+  if(window._fb){try{window._fb.deleteDoc(window._fb.doc(window._fb.db,'ferramentas',id));}catch(e){}}
   renderTools();
   showSOV('🗑️ Ferramenta excluída', t.name);
 }
@@ -3059,7 +3115,7 @@ function renderProjs(){
   const elSP = document.getElementById('s-projs');
   if (elSP) {
     elSP.innerHTML = projects.filter(p=>p.status!=='Arquivada').map(p=>
-      '<div class="obra-card" style="cursor:pointer;margin-bottom:10px" onclick="selProject(\'+p.id+\')">' +
+      '<div class="obra-card" style="cursor:pointer;margin-bottom:10px" onclick="selProject(\'' + p.id + '\')">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">' +
           '<span class="obra-code">'+(p.code||p.id)+'</span>' +
           '<span class="badge blue">'+(p.status||p.steps&&p.steps[p.step]||'')+'</span>' +
@@ -3185,9 +3241,10 @@ function renderTools(){
 
 function renderPurchases(){
   const el=document.getElementById('comp-list');if(!el)return;
-  el.innerHTML=purchases.map(p=>{
+  const lista=(typeof compFilter!=='undefined'&&compFilter!=='all')?purchases.filter(p=>p.st===compFilter):purchases;
+  el.innerHTML=lista.map(p=>{
     const sb={pending:'<span class="badge critical">⏳ Aguardando aprovação</span>',approved:'<span class="badge blue">✅ Aprovado</span>',purchased:'<span class="badge ok">🚚 Comprado</span>'}[p.st]||'';
-    const acts=p.st==='pending'?`<div style="display:flex;gap:8px;margin-top:10px"><button class="btn-sm ap" onclick="approveP('${p.id}')">✅ Aprovar</button><button class="btn-sm re">❌ Recusar</button></div>`:'';
+    const acts=p.st==='pending'?`<div style="display:flex;gap:8px;margin-top:10px"><button class="btn-sm ap" onclick="approveP('${p.id}')">✅ Aprovar</button><button class="btn-sm re" onclick="recusarP('${p.id}')">❌ Recusar</button></div>`:(p.st==='rejected'?'<div style="margin-top:8px"><span class="badge" style="background:#FEE2E2;color:#991b1b;font-size:11px;">❌ Recusado</span></div>':'');
     return `<div class="req-card" id="rc-${p.id}"><div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px"><div style="font-size:15px;font-weight:700;color:var(--text-dark);flex:1;margin-right:8px">${p.item}</div>${p.urg?'<span class="badge critical">🚨 Urgente</span>':''}</div><div class="req-qrow"><div class="rqb"><span class="rqv">${p.qty}</span><span class="rql">Quantidade</span></div><div class="rqb"><span class="rqv" style="font-size:11px;color:#64748B">${p.reason}</span><span class="rql">Motivo</span></div></div><div>${sb}</div>${acts}</div>`;
   }).join('');
 }
@@ -3206,6 +3263,33 @@ function approveP(id){
   setTimeout(renderPurchases, 500);
 }
 
+let compFilter='all';
+function filtComp(tipo,el){
+  compFilter=tipo;
+  document.querySelectorAll('#comp-chips .chip').forEach(c=>c.classList.remove('a'));
+  if(el)el.classList.add('a');
+  renderPurchases();
+}
+function recusarP(id){
+  const el=document.getElementById('rc-'+id);
+  if(el){el.style.opacity='0.4';el.style.pointerEvents='none';}
+  const p=purchases.find(x=>x.id===id);
+  if(p){
+    p.st='rejected';
+    if(window._fb){try{window._fb.setDoc(window._fb.doc(window._fb.db,'compras',id),p,{merge:true});}catch(e){}}
+  }
+  showSOV('❌ Recusado','Pedido de compra recusado');
+  setTimeout(renderPurchases,500);
+}
+function exportComprasPDF(){
+  const lista=compFilter==='all'?purchases:purchases.filter(p=>p.st===compFilter);
+  if(!lista.length){showSOV('⚠️','Nenhum pedido para exportar');return;}
+  const stLbl={pending:'⏳ Pendente',approved:'✅ Aprovado',purchased:'🚚 Comprado',rejected:'❌ Recusado'};
+  gerarPDF('Pedidos de Compra',new Date().toLocaleDateString('pt-BR'),
+    ['Item','Quantidade','Motivo','Status','Urgente'],
+    lista.map(p=>[p.item,String(p.qty),p.reason,stLbl[p.st]||p.st,p.urg?'Sim':'Não']),
+    'SEMAX_Pedidos_'+new Date().toLocaleDateString('pt-BR').replace(/\//g,'-')+'.pdf');
+}
 // MAIS
 function renderMais(){
   const el=document.getElementById('mais-menu');if(!el)return;
@@ -3303,6 +3387,12 @@ function renderChart(){
   if(det)det.innerHTML=projects.map((p,i)=>`<div class="cfrow"><span class="cflbl" style="display:flex;align-items:center;gap:7px"><span style="width:9px;height:9px;border-radius:50%;background:${colors[i]};display:inline-block"></span>${p.name.split('—')[0].trim()}</span><span class="cfval">${fmt(p.matConsumo)}</span></div>`).join('');
 }
 function fmt(v){return 'R$ '+v.toLocaleString('pt-BR');}
+function exportGraficoPDF(){
+  const total=projects.reduce((s,p)=>s+p.matConsumo,0);
+  const rows=projects.map(p=>[p.name.split('—')[0].trim(),fmt(p.matConsumo),Math.round((p.matConsumo/total)*100)+'%']);
+  rows.push(['TOTAL',fmt(total),'100%']);
+  gerarPDF('Gráfico de Custos por Obra',new Date().toLocaleDateString('pt-BR'),['Obra','Custo em Materiais','% do Total'],rows,'SEMAX_Custos_'+new Date().toLocaleDateString('pt-BR').replace(/\//g,'-')+'.pdf');
+}
 
 // OBRAS ENG
 function renderObrasEng(){
@@ -3324,6 +3414,28 @@ function renderPrintPreview(){
   catOrder.forEach(cat=>{const g=f.filter(i=>i.cat===cat);if(!g.length)return;h+=`<div style="font-size:10px;font-weight:700;color:#94A3B8;text-transform:uppercase;padding:7px 0 3px;letter-spacing:0.5px">${catIcons[cat]}</div>`;g.forEach(i=>{h+=`<div class="pp-row"><div class="pp-dot" style="background:${colMap[i.st]}"></div><div class="pp-name">${i.name}</div><div class="pp-qty">${i.disp}</div><div class="pp-unit">${i.unit}</div></div>`;});});
   if(!f.length)h+='<div style="padding:16px 0;text-align:center;color:#94A3B8;font-size:12px">Nenhum status selecionado</div>';
   el.innerHTML=h;
+}
+function doPrintPDF(){
+  const stMap={ok:'g',low:'y',critical:'r'};const stLbl={ok:'OK',low:'Baixo',critical:'Crítico'};
+  const f=items.filter(i=>pfSel[stMap[i.st]]);
+  const now=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  const rows=[];
+  catOrder.forEach(cat=>{const g=f.filter(i=>i.cat===cat);if(!g.length)return;rows.push([catIcons[cat],'','','','']);g.forEach(i=>rows.push([i.name,i.cat,i.local,i.disp+' '+i.unit,stLbl[i.st]]));});
+  gerarPDF('Lista de Materiais',now,['Material','Disciplina','Local','Disponível','Status'],rows,'SEMAX_Lista_'+new Date().toLocaleDateString('pt-BR').replace(/\//g,'-')+'.pdf');
+}
+function doPrintXLSX(){
+  const stMap={ok:'g',low:'y',critical:'r'};const stLbl={ok:'OK',low:'Baixo',critical:'Crítico'};
+  const f=items.filter(i=>pfSel[stMap[i.st]]);
+  const rows=[['Material','Disciplina','Local','Disponível','Unidade','Status']];
+  catOrder.forEach(cat=>{const g=f.filter(i=>i.cat===cat);if(!g.length)return;rows.push([catIcons[cat],'','','','','']);g.forEach(i=>rows.push([i.name,i.cat,i.local,i.disp,i.unit,stLbl[i.st]]));});
+  try{
+    const wb=XLSX.utils.book_new();
+    const ws=XLSX.utils.aoa_to_sheet(rows);
+    ws['!cols']=[{wch:30},{wch:15},{wch:18},{wch:12},{wch:10},{wch:10}];
+    XLSX.utils.book_append_sheet(wb,ws,'Estoque');
+    XLSX.writeFile(wb,'SEMAX_Lista_'+new Date().toLocaleDateString('pt-BR').replace(/\//g,'-')+'.xlsx');
+    showSOV('📊 XLSX gerado!','Verifique seus downloads');
+  }catch(e){alert('Erro ao gerar XLSX: '+e.message);}
 }
 function doPrint(){
   const stMap={ok:'g',low:'y',critical:'r'};const colMap={ok:'#16A34A',low:'#D97706',critical:'#DC2626'};const stLbl={ok:'OK',low:'Baixo',critical:'Crítico'};
@@ -3523,6 +3635,52 @@ function confSai(){
   },2200);
 }
 function confSaida(){confSai();}
+
+function abrirRetornoDoDetalhe(){
+  if(selItem)abrirRetorno(selItem.id);
+  else showSOV('⚠️','Selecione um item primeiro');
+}
+
+// RETORNO DE MATERIAL
+let retItemId=null;
+function abrirRetorno(id){
+  const it=items.find(i=>i.id===id);
+  if(!it){showSOV('❌ Erro','Item não encontrado');return;}
+  retItemId=id;
+  document.getElementById('ret-nome').textContent=it.name;
+  document.getElementById('ret-qty').value=1;
+  document.getElementById('ret-qty').max=it.atual||999;
+  document.getElementById('ret-disp-info').textContent='Qtd atual no estoque: '+it.atual+' '+it.unit;
+  document.getElementById('ret-obs').value='';
+  abrirModal('modal-retorno');
+}
+function chQtyRet(d){
+  const el=document.getElementById('ret-qty');
+  el.value=Math.max(1,(parseInt(el.value)||1)+d);
+}
+function confirmarRetorno(){
+  if(!retItemId){fecharModal('modal-retorno');return;}
+  const qty=parseInt(document.getElementById('ret-qty').value)||1;
+  const obs=document.getElementById('ret-obs').value.trim();
+  if(qty<1){alert('Quantidade inválida.');return;}
+  const idx=items.findIndex(i=>i.id===retItemId);
+  if(idx<0){fecharModal('modal-retorno');return;}
+  items[idx].atual+=qty;
+  items[idx].disp+=qty;
+  items[idx].st=calcItemSt(items[idx]);
+  const now=new Date();
+  const timeStr=now.getHours().toString().padStart(2,'0')+':'+now.getMinutes().toString().padStart(2,'0');
+  const movObj={type:'ent',item:'↩️ Retorno de Material',desc:items[idx].name+(obs?' · '+obs:''),qty:'+'+qty+' '+items[idx].unit,time:'Hoje, '+timeStr,date:now.toLocaleDateString('pt-BR'),fbId:'ret_'+Date.now()};
+  movements.unshift(movObj);
+  renderTLHome(movements.slice(0,5));
+  renderTLFull(movements);
+  renderInv();
+  if(typeof fbAtualizarItem!=='undefined')fbAtualizarItem(items[idx].id,{atual:items[idx].atual,disp:items[idx].disp,st:items[idx].st});
+  if(typeof fbSalvarMovimento!=='undefined')fbSalvarMovimento({...movObj});
+  fecharModal('modal-retorno');
+  showSOV('↩️ Retorno registrado!','+'+qty+' '+items[idx].unit+' · '+items[idx].name);
+  addNotif('↩️','Retorno: +'+qty+' '+items[idx].unit+' de '+items[idx].name);
+}
 
 // CONTAGEM
 function simCount(){document.getElementById('cnt-area').style.display='block';document.getElementById('c-qty').value=0;document.getElementById('c-cmp').style.display='none';}
@@ -4332,8 +4490,10 @@ function criarInventario() {
   var data = (document.getElementById('inv-data')||{}).value;
   var cat  = (document.getElementById('inv-cat-sel')||{}).value;
   var obs  = (document.getElementById('inv-obs')||{}).value || '';
+  var resp = (document.getElementById('inv-responsavel')||{}).value || '';
   if (!data) { alert('Informe a data do inventário.'); return; }
   if (!cat)  { alert('Selecione a categoria.'); return; }
+  if (!resp) { alert('Informe o responsável pelo inventário.'); return; }
 
   var itensParaContar = cat === 'Todas' ? items.slice() : items.filter(function(i){ return i.cat === cat; });
   itensParaContar.sort(function(a,b){ return a.cat.localeCompare(b.cat)||a.name.localeCompare(b.name); });
@@ -4345,6 +4505,7 @@ function criarInventario() {
     obs: obs,
     status: 'aberto',
     criadoPor: currentUserData ? currentUserData.name : 'Engenheiro',
+    responsavel: resp,
     criadoEm: new Date().toISOString(),
     itens: itensParaContar.map(function(i){ return { id:i.id, name:i.name, cat:i.cat, unit:i.unit, sistemaQty:i.atual, contadoQty:null, contadoPor:null, contadoEm:null }; }),
     finalizadoPor: null,
@@ -4549,6 +4710,47 @@ function renderInvAnalise() {
   '</div>';
 
   el.innerHTML = html;
+
+  // Gráfico de análise por categoria
+  var grafEl = document.getElementById('inv-analise-grafico');
+  if (grafEl) {
+    var cats = {};
+    inv.itens.forEach(function(it){
+      if (!cats[it.cat]) cats[it.cat] = {ok:0,div:0,np:0};
+      if (it.contadoQty === null) cats[it.cat].np++;
+      else if (it.contadoQty === it.sistemaQty) cats[it.cat].ok++;
+      else cats[it.cat].div++;
+    });
+    var catKeys = Object.keys(cats);
+    var barH = grafEl.style.display = 'block';
+    grafEl.innerHTML = '<div style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:12px;">' +
+      '<div style="font-size:11px;font-weight:700;color:#A8B4C8;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:12px;">📊 Análise por Categoria</div>' +
+      catKeys.map(function(cat){
+        var t = cats[cat].ok + cats[cat].div + cats[cat].np;
+        var pOk = t ? Math.round(cats[cat].ok/t*100) : 0;
+        var pDiv = t ? Math.round(cats[cat].div/t*100) : 0;
+        var pNp = 100 - pOk - pDiv;
+        return '<div style="margin-bottom:10px;">' +
+          '<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:#1A2F6B;margin-bottom:4px;"><span>'+cat+'</span><span style="font-size:11px;color:#7A8BAA;">'+t+' itens</span></div>' +
+          '<div style="display:flex;height:10px;border-radius:5px;overflow:hidden;background:#F1F5F9;">' +
+            (pOk>0?'<div style="width:'+pOk+'%;background:#059669;" title="Corretos: '+cats[cat].ok+'"></div>':'') +
+            (pDiv>0?'<div style="width:'+pDiv+'%;background:#C03030;" title="Divergências: '+cats[cat].div+'"></div>':'') +
+            (pNp>0?'<div style="width:'+pNp+'%;background:#D1D5DB;" title="Não contados: '+cats[cat].np+'"></div>':'') +
+          '</div>' +
+          '<div style="display:flex;gap:10px;margin-top:3px;font-size:10px;color:#7A8BAA;">' +
+            '<span style="color:#059669;">✅ '+cats[cat].ok+'</span>' +
+            '<span style="color:#C03030;">⚠️ '+cats[cat].div+'</span>' +
+            '<span>⏳ '+cats[cat].np+'</span>' +
+          '</div>' +
+        '</div>';
+      }).join('') +
+      '<div style="display:flex;gap:12px;margin-top:8px;font-size:10px;font-weight:700;">' +
+        '<span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:2px;background:#059669;display:inline-block;"></span>Corretos</span>' +
+        '<span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:2px;background:#C03030;display:inline-block;"></span>Divergências</span>' +
+        '<span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:2px;background:#D1D5DB;display:inline-block;"></span>Não contados</span>' +
+      '</div>' +
+    '</div>';
+  }
 }
 
 function exportInvPDF(invId) {
